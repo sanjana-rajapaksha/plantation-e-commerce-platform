@@ -51,4 +51,26 @@ public class CategoryController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    // Update category
+    @PutMapping("/{id}")
+    public ResponseEntity<CategoryResponse> updateCategory(
+            @PathVariable Long id,
+            @Valid @RequestBody CategoryRequest request) {
+
+        CategoryResponse response =
+                categoryService.updateCategory(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // Delete category (soft delete)
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCategory(
+            @PathVariable Long id) {
+
+        categoryService.deleteCategory(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }

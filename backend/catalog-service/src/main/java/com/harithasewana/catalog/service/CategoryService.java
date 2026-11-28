@@ -34,7 +34,7 @@ public class CategoryService {
     // Retrieve all categories
     @Transactional(readOnly = true)
     public List<CategoryResponse> getAllCategories() {
-        return categoryRepository.findAll()
+        return categoryRepository.findByActiveTrue()
                 .stream()
                 .map(categoryMapper::toResponse)
                 .toList();
@@ -78,6 +78,80 @@ public class CategoryService {
 
             return categoryMapper.toResponse(savedCategory);
         }
+
+    public CategoryResponse updateCategory(Long id, CategoryRequest request) {
+
+        //  Find the existing category
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Category not found with ID: " + id
+                        )
+                );
+
+        //  Update category details
+        category.setName(request.getName());
+        category.setDescription(request.getDescription());
+        category.setImageUrl(request.getImageUrl());
+
+        //  Handle parent category
+        if (request.getParentCategoryId() != null) {
+
+            Long parentId = request.getParentCategoryId();
+
+            // Prevent a category from becoming its own parent
+            if (id.equals(parentId)) {
+                throw new BadRequestException(
+                        "A category cannot be its own parent"
+                );
+            }
+
+            Category parent = categoryRepository.findById(parentId)
+                    .orElseThrow(() ->
+                            new ResourceNotFoundException(
+                                    "Parent category not found with ID: " + parentId
+                            )
+                    );
+
+            category.setParentCategory(parent);
+
+        } else {
+            // Make this a root category
+            category.setParentCategory(null);
+        }
+
+        //  Save updated category
+        Category updatedCategory = categoryRepository.save(category);
+
+        //  Convert entity to response DTO
+        return categoryMapper.toResponse(updatedCategory);
+    }
+
+    public void deleteCategory(Long id) {
+
+        //  Find the category
+        Category category = categoryRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Category not found with ID: " + id
+                        )
+                );
+
+        // Check whether this category has child categories
+        boolean hasChildren =
+                categoryRepository.existsByParentCategoryId(id);
+
+        if (hasChildren) {
+            throw new BadRequestException(
+                    "Cannot delete category because it has subcategories"
+            );
+        }
+
+        // Perform soft deletion
+        category.setActive(false);
+
+        categoryRepository.save(category);
+    }
 
 }
 
