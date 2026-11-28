@@ -1,0 +1,11 @@
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/CatalogServiceApplication.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/controller/CategoryController.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/dto/CategoryRequest.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/dto/CategoryResponse.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/entity/Category.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/exception/BadRequestException.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/exception/GlobalExceptionHandler.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/exception/ResourceNotFoundException.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/mapper/CategoryMapper.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/repository/CategoryRepository.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/catalog-service/src/main/java/com/harithasewana/catalog/service/CategoryService.java

@@ -5,6 +5,7 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/backend/identity-service/pom.xml" />
+        <option value="$PROJECT_DIR$/backend/catalog-service/pom.xml" />
       </list>
     </option>
   </component>
