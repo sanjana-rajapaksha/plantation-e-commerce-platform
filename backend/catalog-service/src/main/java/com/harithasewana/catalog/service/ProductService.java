@@ -9,10 +9,13 @@ import com.harithasewana.catalog.exception.ResourceNotFoundException;
 import com.harithasewana.catalog.mapper.ProductMapper;
 import com.harithasewana.catalog.repository.CategoryRepository;
 import com.harithasewana.catalog.repository.ProductRepository;
-
+import com.harithasewana.catalog.specification.ProductSpecification;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.HashSet;
@@ -176,5 +179,48 @@ public class ProductService {
 
         //  Save the updated product
         productRepository.save(product);
+    }
+
+    public List<ProductResponse> searchProducts(
+            String search,
+            BigDecimal minPrice,
+            BigDecimal maxPrice,
+            Long categoryId
+    ) {
+        // Store all the specifications we want to apply
+        List<Specification<Product>> specifications = new ArrayList<>();
+
+        // Always return active products
+        specifications.add(ProductSpecification.isActive());
+
+        // Add name search condition if search is provided
+        if (search != null && !search.isBlank()) {
+            specifications.add(ProductSpecification.hasName(search));
+        }
+
+        // Add minimum price condition if provided
+        if (minPrice != null) {
+            specifications.add(ProductSpecification.hasMinPrice(minPrice));
+        }
+
+        // Add maximum price condition if provided
+        if (maxPrice != null) {
+            specifications.add(ProductSpecification.hasMaxPrice(maxPrice));
+        }
+
+        // Add category condition if provided
+        if (categoryId != null) {
+            specifications.add(ProductSpecification.hasCategory(categoryId));
+        }
+
+        // Combine all specifications into one query condition
+        Specification<Product> combinedSpecification =
+                Specification.allOf(specifications);
+
+        // Execute the query and convert Product entities into DTOs
+        return productRepository.findAll(combinedSpecification)
+                .stream()
+                .map(productMapper::toResponse)
+                .toList();
     }
 }

@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -74,5 +75,28 @@ public class ProductController {
         productService.deleteProduct(id);
 
         return ResponseEntity.noContent().build();
+    }
+
+    // Search and filter products
+    @GetMapping("/search")
+    public ResponseEntity<List<ProductResponse>> searchProducts(
+
+            @RequestParam(required = false) String search,
+
+            @RequestParam(required = false) BigDecimal minPrice,
+
+            @RequestParam(required = false) BigDecimal maxPrice,
+
+            @RequestParam(required = false) Long categoryId
+    ) {
+
+        return ResponseEntity.ok(
+                productService.searchProducts(
+                        search,
+                        minPrice,
+                        maxPrice,
+                        categoryId
+                )
+        );
     }
 }

@@ -12,6 +12,7 @@ com/harithasewana/catalog/mapper/CategoryMapper.class
 com/harithasewana/catalog/service/ProductService.class
 com/harithasewana/catalog/entity/Category.class
 com/harithasewana/catalog/entity/Product.class
+com/harithasewana/catalog/specification/ProductSpecification.class
 com/harithasewana/catalog/repository/ProductRepository.class
 com/harithasewana/catalog/CatalogServiceApplication.class
 com/harithasewana/catalog/exception/GlobalExceptionHandler.class
