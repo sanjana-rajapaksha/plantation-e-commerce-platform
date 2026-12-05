@@ -194,6 +194,15 @@ public class ProductService {
             Pageable pageable
     ) {
 
+        // Validate price range
+        if (minPrice != null && maxPrice != null
+                && minPrice.compareTo(maxPrice) > 0) {
+
+            throw new BadRequestException(
+                    "Minimum price cannot be greater than maximum price"
+            );
+        }
+
         // Store all the specifications we want to apply
         List<Specification<Product>> specifications = new ArrayList<>();
 
