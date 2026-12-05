@@ -5,7 +5,10 @@ import com.harithasewana.catalog.dto.ProductResponse;
 import com.harithasewana.catalog.service.ProductService;
 
 import jakarta.validation.Valid;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,10 +28,18 @@ public class ProductController {
 
     // Get all active products
     @GetMapping
-    public ResponseEntity<List<ProductResponse>> getAllProducts() {
+    public ResponseEntity<Page<ProductResponse>> getAllProducts(
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC)
+            Pageable pageable) {
+
+//        @PageableDefault(size = 10) — returns 10 products per page by default.
+//        sort = "id" — sorts products by ID.
+//        direction = Sort.Direction.ASC — sorts in ascending order.
+//        Pageable — receives pagination information from the URL.
+//        Page<ProductResponse> — returns products and pagination metadata.
 
         return ResponseEntity.ok(
-                productService.getAllProducts()
+                productService.getAllProducts(pageable)
         );
     }
 
@@ -79,7 +90,7 @@ public class ProductController {
 
     // Search and filter products
     @GetMapping("/search")
-    public ResponseEntity<List<ProductResponse>> searchProducts(
+    public ResponseEntity<Page<ProductResponse>> searchProducts(
 
             @RequestParam(required = false) String search,
 
@@ -87,7 +98,10 @@ public class ProductController {
 
             @RequestParam(required = false) BigDecimal maxPrice,
 
-            @RequestParam(required = false) Long categoryId
+            @RequestParam(required = false) Long categoryId,
+
+            @PageableDefault(size = 10, sort = "id", direction = Sort.Direction.ASC)
+                    Pageable pageable
     ) {
 
         return ResponseEntity.ok(
@@ -95,7 +109,8 @@ public class ProductController {
                         search,
                         minPrice,
                         maxPrice,
-                        categoryId
+                        categoryId,
+                        pageable
                 )
         );
     }

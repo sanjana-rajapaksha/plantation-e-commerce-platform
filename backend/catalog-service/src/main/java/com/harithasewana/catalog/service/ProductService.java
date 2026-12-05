@@ -13,6 +13,8 @@ import com.harithasewana.catalog.specification.ProductSpecification;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -40,12 +42,13 @@ public class ProductService {
 
     // Get all active products
     @Transactional(readOnly = true)
-    public List<ProductResponse> getAllProducts() {
+    public Page<ProductResponse> getAllProducts(Pageable pageable) {
 
-        return productRepository.findByActiveTrue()
-                .stream()
-                .map(productMapper::toResponse)
-                .toList();
+        return productRepository.findAll(
+                        ProductSpecification.isActive(),
+                        pageable
+                )
+                .map(productMapper::toResponse);
     }
 
     // Get active product by ID
@@ -181,12 +184,16 @@ public class ProductService {
         productRepository.save(product);
     }
 
-    public List<ProductResponse> searchProducts(
+    // Search and filter active products with pagination
+    @Transactional(readOnly = true)
+    public Page<ProductResponse> searchProducts(
             String search,
             BigDecimal minPrice,
             BigDecimal maxPrice,
-            Long categoryId
+            Long categoryId,
+            Pageable pageable
     ) {
+
         // Store all the specifications we want to apply
         List<Specification<Product>> specifications = new ArrayList<>();
 
@@ -217,10 +224,8 @@ public class ProductService {
         Specification<Product> combinedSpecification =
                 Specification.allOf(specifications);
 
-        // Execute the query and convert Product entities into DTOs
-        return productRepository.findAll(combinedSpecification)
-                .stream()
-                .map(productMapper::toResponse)
-                .toList();
+        // Execute the paginated query and convert entities into DTOs
+        return productRepository.findAll(combinedSpecification, pageable)
+                .map(productMapper::toResponse);
     }
 }
