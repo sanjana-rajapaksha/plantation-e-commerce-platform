@@ -32,7 +32,7 @@
   <modules>
     <module>identity-service</module>
     <module>catalog-service</module>
-<!--    <module>inventory-service</module>-->
+    <module>inventory-service</module>
 <!--    <module>cart-service</module>-->
 <!--    <module>order-service</module>-->
 <!--    <module>api-gateway</module>-->
