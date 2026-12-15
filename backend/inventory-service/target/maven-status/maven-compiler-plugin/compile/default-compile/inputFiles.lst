@@ -1,1 +1,5 @@
 /home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/inventory-service/src/main/java/com/harithasewana/inventory/InventoryServiceApplication.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/inventory-service/src/main/java/com/harithasewana/inventory/controller/InventoryController.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/inventory-service/src/main/java/com/harithasewana/inventory/entity/Inventory.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/inventory-service/src/main/java/com/harithasewana/inventory/repository/InventoryRepository.java
+/home/sanjana-rajapaksha/Desktop/Microservice/plantation-ecommerce-platform/backend/inventory-service/src/main/java/com/harithasewana/inventory/service/InventoryService.java

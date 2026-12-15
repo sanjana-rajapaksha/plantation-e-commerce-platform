@@ -1,1 +1,5 @@
+com/harithasewana/inventory/service/InventoryService.class
+com/harithasewana/inventory/controller/InventoryController.class
 com/harithasewana/inventory/InventoryServiceApplication.class
+com/harithasewana/inventory/repository/InventoryRepository.class
+com/harithasewana/inventory/entity/Inventory.class
