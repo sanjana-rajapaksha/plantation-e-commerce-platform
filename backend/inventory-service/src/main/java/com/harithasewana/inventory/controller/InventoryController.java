@@ -1,7 +1,10 @@
 package com.harithasewana.inventory.controller;
 
-import com.harithasewana.inventory.entity.Inventory;
+import com.harithasewana.inventory.dto.request.InventoryRequest;
+import com.harithasewana.inventory.dto.request.StockRequest;
+import com.harithasewana.inventory.dto.response.InventoryResponse;
 import com.harithasewana.inventory.service.InventoryService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -17,71 +20,72 @@ public class InventoryController {
         this.inventoryService = inventoryService;
     }
 
-    // Create inventory
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Inventory createInventory(
-            @RequestParam Long productId,
-            @RequestParam Integer initialQuantity,
-            @RequestParam(defaultValue = "10") Integer reorderLevel) {
+    public InventoryResponse createInventory(
+            @Valid @RequestBody InventoryRequest request) {
 
         return inventoryService.createInventory(
-                productId, initialQuantity, reorderLevel
+                request.getProductId(),
+                request.getInitialQuantity(),
+                request.getReorderLevel()
         );
     }
 
-    // Get inventory by product ID
     @GetMapping("/{productId}")
-    public Inventory getInventory(@PathVariable Long productId) {
+    public InventoryResponse getInventory(
+            @PathVariable Long productId) {
+
         return inventoryService.getInventory(productId);
     }
 
-    // Get all inventory
     @GetMapping
-    public List<Inventory> getAllInventory() {
+    public List<InventoryResponse> getAllInventory() {
         return inventoryService.getAllInventory();
     }
 
-    // Add stock
     @PostMapping("/{productId}/add-stock")
-    public Inventory addStock(
+    public InventoryResponse addStock(
             @PathVariable Long productId,
-            @RequestParam Integer quantity) {
+            @Valid @RequestBody StockRequest request) {
 
-        return inventoryService.addStock(productId, quantity);
+        return inventoryService.addStock(
+                productId, request.getQuantity()
+        );
     }
 
-    // Reserve stock
     @PostMapping("/{productId}/reserve")
-    public Inventory reserveStock(
+    public InventoryResponse reserveStock(
             @PathVariable Long productId,
-            @RequestParam Integer quantity) {
+            @Valid @RequestBody StockRequest request) {
 
-        return inventoryService.reserveStock(productId, quantity);
+        return inventoryService.reserveStock(
+                productId, request.getQuantity()
+        );
     }
 
-    // Release reserved stock
     @PostMapping("/{productId}/release")
-    public Inventory releaseStock(
+    public InventoryResponse releaseStock(
             @PathVariable Long productId,
-            @RequestParam Integer quantity) {
+            @Valid @RequestBody StockRequest request) {
 
-        return inventoryService.releaseStock(productId, quantity);
+        return inventoryService.releaseStock(
+                productId, request.getQuantity()
+        );
     }
 
-    // Confirm reservation
     @PostMapping("/{productId}/confirm")
-    public Inventory confirmReservation(
+    public InventoryResponse confirmReservation(
             @PathVariable Long productId,
-            @RequestParam Integer quantity) {
+            @Valid @RequestBody StockRequest request) {
 
-        return inventoryService.confirmReservation(productId, quantity);
+        return inventoryService.confirmReservation(
+                productId, request.getQuantity()
+        );
     }
 
-    // Get low-stock products
     @GetMapping("/low-stock")
-    public List<Inventory> getLowStockInventory() {
+    public List<InventoryResponse> getLowStockInventory() {
         return inventoryService.getLowStockInventory();
     }
 }
-
