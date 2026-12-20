@@ -9,9 +9,6 @@ public class CreateCartRequest {
     @Positive(message = "Customer ID must be positive")
     private Long customerId;
 
-    public CreateCartRequest() {
-    }
-
     public Long getCustomerId() {
         return customerId;
     }
