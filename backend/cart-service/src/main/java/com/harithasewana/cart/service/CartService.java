@@ -7,11 +7,13 @@ import com.harithasewana.cart.dto.request.UpdateCartItemRequest;
 import com.harithasewana.cart.dto.response.CartResponse;
 import com.harithasewana.cart.entity.Cart;
 import com.harithasewana.cart.entity.CartItem;
+import com.harithasewana.cart.exception.ResourceAlreadyExistsException;
 import com.harithasewana.cart.mapper.CartMapper;
 import com.harithasewana.cart.repository.CartItemRepository;
 import com.harithasewana.cart.repository.CartRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.harithasewana.cart.exception.ResourceNotFoundException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +41,7 @@ public class CartService {
 
         // Check whether the customer already has a cart
         if (cartRepository.existsByCustomerId(request.getCustomerId())) {
-            throw new IllegalArgumentException(
+            throw new ResourceAlreadyExistsException(
                     "Cart already exists for this customer"
             );
         }
@@ -62,7 +64,7 @@ public class CartService {
 
         // Find the customer's cart
         Cart cart = cartRepository.findByCustomerId(customerId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Cart not found for customer ID: " + customerId
                 ));
 
@@ -78,7 +80,7 @@ public class CartService {
 
         // Find the customer's cart
         Cart cart = cartRepository.findByCustomerId(customerId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Cart not found for customer ID: " + customerId
                 ));
 
@@ -120,14 +122,14 @@ public class CartService {
 
         // Find the customer's cart
         Cart cart = cartRepository.findByCustomerId(customerId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Cart not found for customer ID: " + customerId
                 ));
 
         // Find the requested product inside the cart
         CartItem cartItem = cartItemRepository
                 .findByCartIdAndProductId(cart.getId(), productId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Product not found in cart: " + productId
                 ));
 
@@ -143,25 +145,28 @@ public class CartService {
     public CartResponse removeItemFromCart(Long customerId, Long productId) {
 
         Cart cart = cartRepository.findByCustomerId(customerId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Cart not found for customer ID: " + customerId
                 ));
 
         CartItem cartItem = cartItemRepository
                 .findByCartIdAndProductId(cart.getId(), productId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Product not found in cart: " + productId
                 ));
 
-        cartItemRepository.delete(cartItem);
+        cart.getItems().remove(cartItem);
+
+        cartRepository.save(cart);
 
         return cartMapper.toCartResponse(cart);
     }
 
+
     public CartResponse clearCart(Long customerId) {
 
         Cart cart = cartRepository.findByCustomerId(customerId)
-                .orElseThrow(() -> new IllegalArgumentException(
+                .orElseThrow(() -> new ResourceNotFoundException(
                         "Cart not found for customer ID: " + customerId
                 ));
 
