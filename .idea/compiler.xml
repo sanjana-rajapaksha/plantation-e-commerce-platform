@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="cart-service" />
         <module name="inventory-service" />
+        <module name="order-service" />
         <module name="identity-service" />
         <module name="catalog-service" />
       </profile>
@@ -19,6 +20,7 @@
       <module name="catalog-service" options="-parameters" />
       <module name="identity-service" options="-parameters" />
       <module name="inventory-service" options="-parameters" />
+      <module name="order-service" options="-parameters" />
     </option>
   </component>
 </project>
