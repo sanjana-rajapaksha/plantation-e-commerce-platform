@@ -33,7 +33,7 @@ public class OrderController {
                 .body(response);
     }
 
-    // Get order by ID
+    // Get Order by ID
     @GetMapping("/{orderId}")
     public ResponseEntity<OrderResponse> getOrderById(
             @PathVariable Long orderId
